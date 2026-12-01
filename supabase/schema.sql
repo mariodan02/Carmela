@@ -317,6 +317,19 @@ create table if not exists public.waiting_list (
   created_at timestamptz not null default now()
 );
 
+-- Candidature "Collabora con Carmela" della landing (associazioni, volontari,
+-- professionisti). Come la lista d'attesa: dal browser solo inserimento, nessuna
+-- lettura; il team le legge dalla dashboard di Supabase.
+create table if not exists public.candidature (
+  id uuid primary key default gen_random_uuid(),
+  nome text not null check (char_length(btrim(nome)) between 2 and 100),
+  email text not null check (email = lower(email) and char_length(email) between 6 and 120 and email like '%_@_%._%'),
+  ruolo text not null check (ruolo in ('associazione', 'volontario', 'medico', 'psicologo', 'welfare', 'fiscale', 'altro')),
+  organizzazione text check (organizzazione is null or char_length(organizzazione) <= 120),
+  messaggio text not null check (char_length(btrim(messaggio)) between 1 and 1500),
+  created_at timestamptz not null default now()
+);
+
 -- -----------------------------------------------------------------------------
 -- 2. Aggiornamento dei database creati con le versioni precedenti
 -- -----------------------------------------------------------------------------
@@ -500,12 +513,13 @@ alter table public.daily_activity_logs enable row level security;
 alter table public.care_calendar_events enable row level security;
 alter table public.email_lookups enable row level security;
 alter table public.waiting_list enable row level security;
+alter table public.candidature enable row level security;
 
 revoke all on public.profiles, public.care_recipients, public.care_tasks, public.professionals,
   public.care_connections, public.recipient_profiles, public.recipient_conditions,
   public.recipient_therapies, public.care_circle_invites, public.daily_routines,
   public.daily_activity_logs, public.care_calendar_events, public.email_lookups,
-  public.waiting_list
+  public.waiting_list, public.candidature
   from public, anon, authenticated;
 
 -- Sui profili si legge il proprio e si modifica solo il nome: niente escalation di ruolo.
@@ -532,6 +546,11 @@ grant insert (email, telefono, consenso) on public.waiting_list to anon, authent
 drop policy if exists waiting_list_insert on public.waiting_list;
 create policy waiting_list_insert on public.waiting_list for insert to anon, authenticated
   with check (consenso);
+-- Candidature: dalla landing solo inserimento, mai lettura.
+grant insert (nome, email, ruolo, organizzazione, messaggio) on public.candidature to anon, authenticated;
+drop policy if exists candidature_insert on public.candidature;
+create policy candidature_insert on public.candidature for insert to anon, authenticated
+  with check (true);
 
 drop policy if exists profiles_select_own on public.profiles;
 create policy profiles_select_own on public.profiles for select to authenticated

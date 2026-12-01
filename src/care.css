@@ -437,6 +437,9 @@ html:has(.care-drawer[open]) { overflow: hidden; }
 }
 .inline-privacy-trigger:hover, .footer-privacy-link:hover { color: var(--ink-deep); }
 .landing-privacy-hint { margin: 0; font-size: .9375rem; color: var(--text); }
+/* Sul riquadro verde scuro (lista d'attesa, candidatura) link e note devono essere chiari. */
+.landing-candidatura .inline-privacy-trigger, .landing-candidatura .inline-privacy-trigger:hover { color: #fff; }
+.landing-candidatura .landing-privacy-hint { color: #d3e0da; }
 .public-footer {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
   padding: 20px max(20px, calc((100% - 1040px) / 2)) 34px;

@@ -1,4 +1,4 @@
-# Carmela 🌿 — Startup Weekend Caserta 2026
+# Carmela 🌿
 
 > **Starter kit full-stack JavaScript** per costruire in quattro un MVP per caregiver familiari. Frontend **ridisegnato (UI v2 minimal healthcare)**, React + Vite; Supabase Auth/PostgreSQL; endpoint serverless Vercel; scheletro RAG e Stripe test.
 >
@@ -49,7 +49,7 @@ git switch -c feat/carmela-mvp-base
 # Non committare file .env.local, chiavi o vecchi dati reali.
 
 git add .
-git commit -m "chore: init Carmela Startup Weekend MVP"
+git commit -m "chore: init Carmela MVP"
 git push -u origin feat/carmela-mvp-base
 ```
 

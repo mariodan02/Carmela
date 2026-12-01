@@ -26,8 +26,7 @@ export default function PrivacyPolicyContent({ compact = false }) {
       <section className="privacy-section">
         <h3>1. Titolare del trattamento e contatti</h3>
         <p>
-          Il trattamento dei dati è curato dal <strong>Team Carmela</strong> (progetto sviluppato nell’ambito di{' '}
-          <em>Startup Weekend Caserta</em>).
+          Il trattamento dei dati è curato dal <strong>Team Carmela</strong>.
         </p>
         <p className="privacy-placeholder-note">
           <strong>Referente e contatto privacy:</strong> prima della messa in produzione definitiva, inserisci qui

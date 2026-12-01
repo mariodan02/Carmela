@@ -103,21 +103,35 @@ function ListaAttesaSezione({ onPrivacy }) {
   </section>;
 }
 
-// Sezione 3: "Entra nel progetto" con la candidatura "Collabora con Carmela", come nel
-// ramo main. Dimostrativa (come lì): controlla i campi e ringrazia, non invia nulla.
+// Sezione 3: "Entra nel progetto" con la candidatura "Collabora con Carmela".
+// Con Supabase configurato la candidatura si salva in public.candidature (solo
+// inserimento, il team la legge dalla dashboard); in anteprima ringrazia e basta.
 function CollaboraSezione({ onPrivacy }) {
   const [form, setForm] = useState(VUOTO);
   const [errore, setErrore] = useState('');
   const [inviato, setInviato] = useState(false);
+  const [invio, setInvio] = useState(false);
   const set = (campo) => (e) => setForm({ ...form, [campo]: e.target.value });
 
-  function invia(e) {
+  async function invia(e) {
     e.preventDefault();
-    if (!form.nome.trim()) return setErrore('Scrivi nome e cognome.');
-    if (!EMAIL.test(form.email.trim())) return setErrore('Scrivi un’email valida.');
+    const nome = form.nome.trim();
+    const email = form.email.trim().toLowerCase();
+    if (nome.length < 2) return setErrore('Scrivi nome e cognome.');
+    if (!EMAIL.test(email)) return setErrore('Scrivi un’email valida.');
     if (!form.ruolo) return setErrore('Scegli il tuo ruolo.');
     if (!form.messaggio.trim()) return setErrore('Raccontaci in poche righe cosa vorresti portare.');
     setErrore('');
+    if (isLiveMode) {
+      setInvio(true);
+      const { error } = await supabase.from('candidature').insert({
+        nome, email, ruolo: form.ruolo,
+        organizzazione: form.organizzazione.trim() || null,
+        messaggio: form.messaggio.trim(),
+      });
+      setInvio(false);
+      if (error) return setErrore('Invio non riuscito. Riprova tra poco.');
+    }
     setInviato(true);
   }
 
@@ -144,7 +158,7 @@ function CollaboraSezione({ onPrivacy }) {
         <CheckCircle2 size={28}/>
         <strong>Grazie. Ti leggiamo.</strong>
         <p>La tua candidatura è arrivata. Il team di Carmela la leggerà personalmente e ti risponderà entro 7 giorni all’indirizzo che hai indicato.</p>
-        <small>Anteprima: in questa versione la candidatura non viene salvata.</small>
+        {!isLiveMode && <small>Anteprima: in questa versione la candidatura non viene salvata.</small>}
       </div> : <form className="landing-candidatura-form" onSubmit={invia} noValidate>
         <div className="landing-candidatura-riga">
           <label className="visually-hidden" htmlFor="collab-nome">Nome e cognome</label>
@@ -169,7 +183,7 @@ function CollaboraSezione({ onPrivacy }) {
           .
         </p>
         {errore && <div className="form-error" role="alert">{errore}</div>}
-        <button type="submit" className="btn btn-primary btn-lg">Invia candidatura <ArrowRight size={17}/></button>
+        <button type="submit" className="btn btn-primary btn-lg" disabled={invio}>{invio ? 'Invio…' : 'Invia candidatura'} <ArrowRight size={17} aria-hidden="true"/></button>
       </form>}
     </div>
   </section>;
@@ -203,7 +217,7 @@ export default function LandingPage({ onStart, onPrivacy }) {
         <CollaboraSezione onPrivacy={onPrivacy} />
       </main>
       <footer className="public-footer">
-        <span>Carmela · Startup Weekend Caserta</span>
+        <span>Carmela · per chi assiste un familiare</span>
         {onPrivacy && (
           <button type="button" className="footer-privacy-link" onClick={onPrivacy}>
             Informativa sulla Privacy
