@@ -37,7 +37,7 @@ Apri **http://localhost:5173**. Non compilare le variabili: entra con **Esplora 
 
 ## 2. Branch e pull request
 
-Crea un branch temporaneo da `main` e apri una pull request verso `main`. Puntiamo ad almeno una review e ai controlli CI superati prima del merge. Trovi le istruzioni per Git, gli hook e Discord nella [guida per contribuire](CONTRIBUTING.md) e le assegnazioni nella [guida del team](docs/TEAM_GUIDE.md).
+Crea un branch temporaneo da `main` e apri una pull request verso `main`. Puntiamo ad almeno una review e ai controlli CI superati prima del merge. Trovi le istruzioni per Git e gli hook nella [guida per contribuire](CONTRIBUTING.md) e le assegnazioni nella [guida del team](docs/TEAM_GUIDE.md).
 
 ## 3. Assegnazioni immediate
 

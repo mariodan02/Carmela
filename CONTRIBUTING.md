@@ -41,17 +41,17 @@ git push -u origin feat/dashboard-caregiver
 
 Su GitHub apri una pull request con base `main`, compila il template e chiedi una review.
 
-La CI verifica il formato dei file modificati nella PR o nel push e applica ESLint all'intero codice sorgente, salvo i file generati. Esegue anche i test e la build. Le notifiche Discord coprono le PR aperte o integrate su `main` e i fallimenti della CI dopo un push su `main`. I messaggi riportano l'evento e il link, con le menzioni disabilitate.
+La CI verifica il formato dei file modificati nella PR o nel push e applica ESLint all'intero codice sorgente, salvo i file generati. Esegue anche i test e la build.
 
 ### Lavorare nel team
 
 - Concorda l'interfaccia con chi gestisce un'altra area prima di intervenire sui suoi file. Per problemi bloccanti, valuta il pairing.
 - Aggiorna `docs/ARCHITECTURE.md` e informa il team se cambi lo schema SQL o i contratti JSON delle API.
 - Per le modifiche alla UI, verifica dove pertinente browser desktop e mobile, sessione e logout.
-- Usa dati fittizi nei test, nei log e negli screenshot. Tieni credenziali e dati di produzione fuori dal repository e dalle notifiche.
+- Usa dati fittizi nei test, nei log e negli screenshot. Tieni credenziali e dati di produzione fuori dal repository.
 - Se usi AI, indica nella PR i file modificati e le verifiche manuali. Mantieni i controlli RLS.
 
-## Impostazioni manuali su GitHub e Discord
+## Impostazioni manuali su GitHub
 
 ### Proteggere `main`
 
@@ -62,14 +62,6 @@ La CI verifica il formato dei file modificati nella PR o nel push e applica ESLi
 5. Attiva **Do not allow bypassing the above settings** per applicare la regola anche agli amministratori. Lascia disattivati i force push su `main` e salva la regola.
 
 [Guida GitHub alla protezione dei branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
-
-### Attivare Discord
-
-1. In Discord apri **Impostazioni del server → Integrazioni → Webhook**, creane uno nel canale scelto e copia l'URL. [Guida Discord ai webhook](https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks)
-2. Nel repository GitHub, vai a **Settings → Environments** e crea l'ambiente `discord-notifications`.
-3. In **Deployment branches and tags**, scegli **Selected branches and tags** e aggiungi una regola di tipo **Branch** per `main`. [Guida GitHub agli ambienti](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments)
-4. In **Environment secrets**, crea `DISCORD_WEBHOOK_URL` con l'URL copiato. Salvalo soltanto in questo ambiente, così il job CI delle PR resta privo di accesso al secret.
-5. Quando i workflow sono su `main`, apri una PR verso `main` e verifica il messaggio nel canale. L'invio è facoltativo e la CI funziona anche con il secret assente.
 
 ## Problemi noti del prototipo
 
