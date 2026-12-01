@@ -1,23 +1,69 @@
-# Contribuire a Carmela (regole per lavorare in 4)
+# Contribuire a Carmela
 
-1. Branch `feat/NN-scope` creato da `feat/carmela-mvp-base`. I PR puntano **sempre** al branch base fino all'integrazione della giornata.
-2. **Una persona = un'area principale**. Se serve modificare un file dell'altra persona, avvisarla e concordare l'interfaccia.
-3. Commit brevi e chiari: `feat(auth): sign in`, `feat(ai): retrieval sources`, `fix(ui): mobile menu`.
-4. No segreti, file `.env.local`, credenziali, dump di pazienti, nomi sanitari reali o dati di produzione nel repository.
-5. Non cambiare schema SQL o struttura JSON delle API senza aggiornare `docs/ARCHITECTURE.md` e informare il team.
-6. Prima di aprire il PR: `npm test && npm run build`, controlla browser desktop/mobile, sessione e logout.
-7. Minimo **una review** dal coordinatore. Per errori bloccanti fate pairing invece di scrivere fix concorrenti.
-8. Nessun force push sui branch condivisi. Non fare merge diretto su `main` per accelerare.
-9. Se usi AI: allega nel PR quali file ha modificato e che cosa hai testato manualmente. Non accettare codice che aggira RLS.
+## Configurazione nel repository
 
-## PR: breve descrizione
+### Installare gli hook Git
 
-- Cosa è cambiato? 
-- Come l'hai testato? 
-- Quali TODO rimangono? 
-- Hai toccato dati sensibili, auth o permessi? 
+Usa Node.js 22 LTS aggiornato (almeno 22.22.1). Dalla radice del clone esegui questi comandi una volta.
 
-## Piccoli problemi noti
+```bash
+npm ci
+npm run hooks:install
+```
+
+`pre-commit` applica Prettier ed ESLint ai file JavaScript e JSX in staging. Prettier formatta anche CSS, HTML, JSON, Markdown e YAML. `commit-msg` verifica il messaggio con Commitlint.
+
+### Creare un branch e aprire una pull request
+
+```bash
+git switch main
+git pull --ff-only origin main
+git switch -c feat/dashboard-caregiver
+```
+
+Usa `feat/nome-funzionalita`, `fix/nome-problema`, `refactor/nome-componente` o `docs/nome-documentazione`. Mantieni `main` come branch di integrazione e cancella i branch temporanei dopo il merge.
+
+Scrivi l'oggetto del commit come `tipo: descrizione`, oppure `tipo(ambito): descrizione` se l'ambito aiuta a orientarsi. I tipi includono `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `style`, `perf` e `ci`.
+
+```text
+feat: add caregiver dashboard
+fix: resolve authentication issue
+docs: update README
+```
+
+Esegui `npm run lint` e `npm run check` per lint, test e build. Per controllare il formato di un file specifico, usa `npm run format:check -- src/App.jsx`, indicando il percorso del file modificato.
+
+```bash
+git add src/App.jsx
+git commit -m "feat: add caregiver dashboard"
+git push -u origin feat/dashboard-caregiver
+```
+
+Su GitHub apri una pull request con base `main`, compila il template e chiedi una review.
+
+La CI verifica il formato dei file modificati nella PR o nel push e applica ESLint all'intero codice sorgente, salvo i file generati. Esegue anche i test e la build.
+
+### Lavorare nel team
+
+- Concorda l'interfaccia con chi gestisce un'altra area prima di intervenire sui suoi file. Per problemi bloccanti, valuta il pairing.
+- Aggiorna `docs/ARCHITECTURE.md` e informa il team se cambi lo schema SQL o i contratti JSON delle API.
+- Per le modifiche alla UI, verifica dove pertinente browser desktop e mobile, sessione e logout.
+- Usa dati fittizi nei test, nei log e negli screenshot. Tieni credenziali e dati di produzione fuori dal repository.
+- Se usi AI, indica nella PR i file modificati e le verifiche manuali. Mantieni i controlli RLS.
+
+## Impostazioni manuali su GitHub
+
+### Proteggere `main`
+
+1. Verifica che `main` sia il branch predefinito e attendi la prima esecuzione del workflow `CI`.
+2. Nel repository GitHub, vai a **Settings → Branches → Add branch protection rule** e imposta `main` come **Branch name pattern**.
+3. Attiva **Require a pull request before merging**, poi **Require approvals** e imposta almeno `1` approvazione.
+4. Attiva **Require status checks to pass before merging** e seleziona il job **Controlli** del workflow **CI**.
+5. Attiva **Do not allow bypassing the above settings** per applicare la regola anche agli amministratori. Lascia disattivati i force push su `main` e salva la regola.
+
+[Guida GitHub alla protezione dei branch](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule)
+
+## Problemi noti del prototipo
 
 - Navigazione interna non conserva l'URL; si può sostituire con React Router in un secondo momento.
 - Il dialog base non ha ancora focus trap completo (TODO UI).

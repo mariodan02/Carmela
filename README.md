@@ -6,11 +6,12 @@
 
 ## 0. Si parte qui (tutti e quattro)
 
-**Prerequisiti:** Node.js 22+, npm, Git, GitHub. Facoltativi fino all'integrazione: un account Supabase, Vercel, API LLM, Stripe test.
+**Prerequisiti:** Node.js 22 LTS aggiornato (almeno 22.22.1), npm, Git e GitHub. Facoltativi fino all'integrazione: un account Supabase, Vercel, API LLM, Stripe test.
 
 ```bash
 # Da dentro la cartella carmela-starter-2026
-npm install
+npm ci
+npm run hooks:install
 cp .env.example .env.local
 npm run dev
 ```
@@ -21,63 +22,31 @@ Apri **http://localhost:5173**. Non compilare le variabili: entra con **Esplora 
 
 ## 1. Cosa esiste e cosa NO
 
-| Funzione | Demo senza chiavi | Supabase/Vercel configurati | Stato |
-|---|---|---|---|
-| UI v2 minimal responsive | ✅ | ✅ | implementata, build da verificare in locale |
-| Registrazione e login | demo fittizia | Supabase Auth reale | base funzionante, email da configurare |
-| Ruoli | caregiver fittizio | paziente e caregiver, pro/admin gestiti dal backend | schema predisposto |
-| Assistiti e attività | memoria volatile | CRUD con RLS | base funzionante |
-| Chat Carmelina | **risposte simulate dichiarate** | recupero testuale fonti + LLM (`/api/chat`) | pipeline iniziale, da testare con chiavi |
-| Professionisti | **profili inventati** | elenco pubblico da collegare | solo visualizzazione |
-| Stripe | non disponibile | checkout **TEST** per professionisti | preparato, webhook NON implementato |
-| Cifratura clinica | non disponibile | non disponibile | **non implementata** |
+| Funzione                 | Demo senza chiavi                | Supabase/Vercel configurati                         | Stato                                       |
+| ------------------------ | -------------------------------- | --------------------------------------------------- | ------------------------------------------- |
+| UI v2 minimal responsive | ✅                               | ✅                                                  | implementata, build da verificare in locale |
+| Registrazione e login    | demo fittizia                    | Supabase Auth reale                                 | base funzionante, email da configurare      |
+| Ruoli                    | caregiver fittizio               | paziente e caregiver, pro/admin gestiti dal backend | schema predisposto                          |
+| Assistiti e attività     | memoria volatile                 | CRUD con RLS                                        | base funzionante                            |
+| Chat Carmelina           | **risposte simulate dichiarate** | recupero testuale fonti + LLM (`/api/chat`)         | pipeline iniziale, da testare con chiavi    |
+| Professionisti           | **profili inventati**            | elenco pubblico da collegare                        | solo visualizzazione                        |
+| Stripe                   | non disponibile                  | checkout **TEST** per professionisti                | preparato, webhook NON implementato         |
+| Cifratura clinica        | non disponibile                  | non disponibile                                     | **non implementata**                        |
 
 **Mai chiamare “RAG” la chat DEMO**: è una simulazione. RAG reale = retrieval della documentazione + LLM eseguiti nel server. Non chiamare “pagamenti attivi” l'attuale Checkout senza il webhook.
 
-## 2. Crea il branch base e dividetevi il lavoro
+## 2. Branch e pull request
 
-Se avete **già un repository GitHub** per Carmela, da una copia pulita del repository:
-
-```bash
-# Nella cartella del repository Git esistente:
-git switch main
-git pull origin main
-git switch -c feat/carmela-mvp-base
-
-# Copia QUI il contenuto della cartella starter (non la cartella stessa).
-# Sostituisci i vecchi index.html/vercel.json del prototipo con quelli dello starter.
-# Non committare file .env.local, chiavi o vecchi dati reali.
-
-git add .
-git commit -m "chore: init Carmela MVP"
-git push -u origin feat/carmela-mvp-base
-```
-
-Se **non avete un repository**, create un repo GitHub vuoto e usate `git init`, `git branch -M main`, un primo commit e il remote; poi create e pubblicate `feat/carmela-mvp-base` prima di far partire gli altri.
-
-**Tutti i PR della giornata puntano a `feat/carmela-mvp-base`, NON a `main`.** Ogni persona crea il suo branch a partire dal base pubblicato:
-
-```bash
-git fetch origin
-git switch --track origin/feat/carmela-mvp-base
-# Se il branch locale esiste già: git switch feat/carmela-mvp-base && git pull
-git switch -c feat/01-nuova-ui    # persona 1, oppure 02-auth-db, 03-rag, 04-deploy-payments
-# ... sviluppa e verifica ...
-git add .
-git commit -m "feat(ui): miglioramento dashboard"
-git push -u origin feat/01-nuova-ui
-```
-
-Per sincronizzarsi dopo i merge: `git fetch origin && git rebase origin/feat/carmela-mvp-base` (solo su branch personale; non fare force-push sui branch condivisi). **Non lavorare tutti sugli stessi file.** Vedi [Guida del team](docs/TEAM_GUIDE.md) e [Contributing](CONTRIBUTING.md).
+Crea un branch temporaneo da `main` e apri una pull request verso `main`. Puntiamo ad almeno una review e ai controlli CI superati prima del merge. Trovi le istruzioni per Git e gli hook nella [guida per contribuire](CONTRIBUTING.md) e le assegnazioni nella [guida del team](docs/TEAM_GUIDE.md).
 
 ## 3. Assegnazioni immediate
 
-| Persona | Branch | File principali | Definizione di “finito” |
-|---|---|---|---|
-| 1 — UI/UX | `feat/01-nuova-ui` | `src/pages/*`, `src/layout/*`, `src/components/*`, `src/styles.css` | Layout bello e responsive; demo percorso utente completa |
-| 2 — Auth & Database | `feat/02-auth-db` | `supabase/*`, `src/context/*`, `src/lib/supabase.js` | 2 utenti separati, CRUD, RLS verificata |
-| 3 — AI/RAG | `feat/03-rag` | `api/chat.js`, `api/_data/*`, `api/_lib/retrieval.js`, `api/chat.js` + `src/pages/CarmelinaPage.jsx` *solo previo coordinamento UI* | API con fonti, senza risposte inventate su contenuti non noti |
-| 4 — Deploy/Business | `feat/04-deploy-payments` | `api/checkout.js`, `api/stripe-webhook.js`, `vercel.json` (*BillingPage solo previo coordinamento UI*) | Vercel live e checkout test (se configurato), demo/pitch |
+| Persona             | Branch                    | File principali                                                                                                                     | Definizione di “finito”                                       |
+| ------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 1 — UI/UX           | `feat/01-nuova-ui`        | `src/pages/*`, `src/layout/*`, `src/components/*`, `src/styles.css`                                                                 | Layout bello e responsive; demo percorso utente completa      |
+| 2 — Auth & Database | `feat/02-auth-db`         | `supabase/*`, `src/context/*`, `src/lib/supabase.js`                                                                                | 2 utenti separati, CRUD, RLS verificata                       |
+| 3 — AI/RAG          | `feat/03-rag`             | `api/chat.js`, `api/_data/*`, `api/_lib/retrieval.js`, `api/chat.js` + `src/pages/CarmelinaPage.jsx` _solo previo coordinamento UI_ | API con fonti, senza risposte inventate su contenuti non noti |
+| 4 — Deploy/Business | `feat/04-deploy-payments` | `api/checkout.js`, `api/stripe-webhook.js`, `vercel.json` (_BillingPage solo previo coordinamento UI_)                              | Vercel live e checkout test (se configurato), demo/pitch      |
 
 **File condivisi da modificare solo con accordo:** `package.json`, `src/App.jsx`, `README.md`, `src/styles.css`, `.env.example`. **La persona UI controlla il markup di `src/pages/` per tutta la giornata:** AI e pagamenti lavorino prima sugli endpoint, poi integrino insieme alla persona UI.
 
@@ -102,6 +71,7 @@ Per il design v2, vedi [docs/UI_DESIGN.md](docs/UI_DESIGN.md).
 **Sicurezza:** la publishable key nel browser non è un segreto; tutte le tabelle esposte hanno RLS. La service-role key e altre chiavi segrete vanno solo lato server. Il database iniziale **non contiene colonne per diagnosi/farmaci/referti**.
 
 Documentazione ufficiale:
+
 - [Supabase Auth React](https://supabase.com/docs/guides/auth/quickstarts/react)
 - [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security)
 
@@ -135,7 +105,7 @@ PUBLIC_APP_URL=http://localhost:3000
 
 ## 7. Deploy
 
-- Importa il repository in Vercel, scegli il branch `feat/carmela-mvp-base` (o promuovilo su `main` dopo i test).
+- Importa il repository in Vercel e scegli `main` come branch di produzione.
 - Framework: **Vite**. Build Command: `npm run build`, Output Directory: `dist`.
 - Compila le variabili frontend e server in **Project Settings → Environment Variables**. Non copiarle nel repository.
 - Controlla `/api/health`: deve rispondere `{ "status": "ok", ... }`.
@@ -145,8 +115,9 @@ PUBLIC_APP_URL=http://localhost:3000
 
 ```bash
 npm test                 # test del retrieval, senza rete
-npm run build            # verifica build frontend, richiede npm install
-npm run check            # entrambi
+npm run build            # build frontend
+npm run check            # test e build
+npm run lint             # controlli ESLint
 ```
 
 Ogni PR deve almeno avviarsi senza errori, passare i test e rispettare i contratti. Il coordinatore si riserva **almeno l'ultima ora** per demo e debugging; evitare merge a sorpresa.

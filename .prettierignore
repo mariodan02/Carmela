@@ -1,0 +1,6 @@
+# File prodotti da npm o dagli script di ingestione.
+package-lock.json
+api/_data/corpus.js
+api/_data/corpus.md
+api/_data/vettori.js
+tests/domande-oro.vettori.js

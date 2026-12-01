@@ -8,10 +8,22 @@
     "dev:api": "node --env-file-if-exists=.env.local scripts/api-locale.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "hooks:install": "husky",
+    "format:check": "prettier --check --ignore-unknown",
+    "lint": "eslint . --max-warnings=0",
     "test": "node --test tests/*.test.js",
     "check": "npm run test && npm run build"
   },
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": "^22.22.1 || >=24"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs}": [
+      "eslint --fix --no-warn-ignored --max-warnings=0",
+      "prettier --write"
+    ],
+    "*.{css,html,json,md,yaml,yml}": "prettier --write"
+  },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",
     "lucide-react": "^0.468.0",
@@ -20,7 +32,15 @@
     "stripe": "^17.5.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
     "unpdf": "^2.2.3",
     "vite": "^7.0.0"
   }
