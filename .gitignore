@@ -6,11 +6,23 @@
 .env.*
 !.env.example
 
+# Credenziali e configurazioni locali.
+.npmrc
+.secrets/
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.local
+
 # Dipendenze e file generati: si ricreano con `npm ci` e `npm run build`.
 node_modules/
 dist/
 .vercel/
 coverage/
+/supabase/.temp/
 *.log
 # File di sistema di macOS.
 .DS_Store
