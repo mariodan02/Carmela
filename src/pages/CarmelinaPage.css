@@ -1,0 +1,24 @@
+/* TEAM 3 — Stili della scelta "per chi è la domanda" in Carmelina.
+   File separato per non toccare styles.css (condiviso, Team 1). Usa i token
+   della nuova UI (--primary, --line, --sage-light...). */
+.recipient-picker{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;}
+.recipient-picker button{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text);background:var(--white);border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;cursor:pointer;}
+.recipient-picker button.active{border-color:var(--primary);color:var(--primary-dark);background:var(--sage-light);font-weight:600;}
+.recipient-picker button:disabled{opacity:.6;cursor:default;}
+.recipient-picker button:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+.message-for{display:block;margin-top:3px;font-size:11px;color:var(--muted);text-align:right;}
+
+/* Risposta formattata: paragrafi, titoli di sezione, elenchi, citazioni. */
+.risposta-formattata p{margin:0 0 8px;}
+.risposta-formattata p:last-child{margin-bottom:0;}
+.risposta-formattata .risposta-titolo{margin-top:10px;font-weight:700;color:var(--ink);}
+.risposta-formattata ul{margin:0 0 8px;padding-left:20px;}
+.risposta-formattata li{margin:2px 0;}
+.cita-fonte{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;margin:0 1px;border-radius:999px;font-size:10px;font-weight:700;line-height:1;vertical-align:super;color:var(--white);background:var(--primary);text-decoration:none;}
+a.cita-fonte:hover,a.cita-fonte:focus-visible{background:var(--primary-dark);outline:none;}
+/* Fonti sotto la risposta, richiudibili. */
+.fonti-risposta{margin-top:6px;font-size:12px;color:var(--text);}
+.fonti-titolo{display:inline-flex;align-items:center;gap:5px;margin:0;color:var(--primary-dark);font-weight:600;}
+.fonti-risposta ol{margin:6px 0 0;padding-left:20px;}
+.fonti-risposta li{margin:3px 0;}
+.fonti-risposta a{color:var(--primary-dark);}

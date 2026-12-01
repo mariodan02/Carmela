@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Ritratto di una bambina">
+  <defs><clipPath id="c"><rect width="160" height="160" rx="32"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="160" height="160" fill="#F4EDE2"/>
+    <circle cx="44" cy="84" r="11" fill="#7A4E36"/>
+    <circle cx="116" cy="84" r="11" fill="#7A4E36"/>
+    <circle cx="51" cy="76" r="4" fill="#E58C8C"/>
+    <circle cx="109" cy="76" r="4" fill="#E58C8C"/>
+    <path d="M38 160c0-24 18-38 42-38s42 14 42 38Z" fill="#E58C8C"/>
+    <path d="M72 106h16v16c0 6-16 6-16 0Z" fill="#E7B9A0"/>
+    <circle cx="80" cy="76" r="31" fill="#F5CFC0"/>
+    <path d="M49 72c0-20 14-33 31-33s31 13 31 33c-6-9-15-14-24-15-3 5-9 8-16 9-8 1-15 3-22 6Z" fill="#7A4E36"/>
+    <circle cx="69" cy="79" r="3.2" fill="#25313A"/>
+    <circle cx="91" cy="79" r="3.2" fill="#25313A"/>
+    <circle cx="62" cy="89" r="4.5" fill="#E9A08A" opacity=".4"/>
+    <circle cx="98" cy="89" r="4.5" fill="#E9A08A" opacity=".4"/>
+    <path d="M72 91c4 4 12 4 16 0" stroke="#AD6E5B" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

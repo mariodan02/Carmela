@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Ritratto di un uomo adulto">
+  <defs><clipPath id="c"><rect width="160" height="160" rx="32"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="160" height="160" fill="#E2EEE5"/>
+    <path d="M28 160c0-30 22-48 52-48s52 18 52 48Z" fill="#AB8F6E"/>
+    <path d="M64 111l16 13 16-13" fill="#FFFFFF"/>
+    <path d="M70 94h20v18c0 7-20 7-20 0Z" fill="#D9A788"/>
+    <circle cx="54" cy="70" r="5" fill="#E4B597"/>
+    <circle cx="106" cy="70" r="5" fill="#E4B597"/>
+    <circle cx="80" cy="67" r="27" fill="#EBC2A6"/>
+    <path d="M56 74c2 15 12 23 24 23s22-8 24-23c-3 6-9 9-14 9-3-2-6-3-10-3s-7 1-10 3c-5 0-11-3-14-9Z" fill="#4A3328" opacity=".32"/>
+    <path d="M53 61c1-17 13-27 27-27s26 10 27 27c-6-7-14-10-27-10s-21 3-27 10Z" fill="#4A3328"/>
+    <path d="M65 62h9M86 62h9" stroke="#4A3328" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="70" cy="69" r="2.8" fill="#25313A"/>
+    <circle cx="90" cy="69" r="2.8" fill="#25313A"/>
+    <path d="M71 82c4 4 14 4 18 0" stroke="#8E5A45" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

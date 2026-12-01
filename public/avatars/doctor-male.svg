@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Ritratto medico">
+  <rect width="160" height="160" rx="32" fill="#EBF3EE"/>
+  <circle cx="80" cy="64" r="30" fill="#F2C8B0"/>
+  <path d="M51 56c0-18 13-29 29-29s29 11 29 29c-4-9-13-14-29-14s-25 5-29 14Z" fill="#2F3F49"/>
+  <path d="M68 78c4 4 20 4 24 0" stroke="#A66E56" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="69" cy="63" r="3" fill="#25313A"/>
+  <circle cx="91" cy="63" r="3" fill="#25313A"/>
+  <path d="M32 146c3-24 21-38 48-38s45 14 48 38" fill="#FFFFFF"/>
+  <path d="M56 112l24 22 24-22" fill="#3F6572" opacity="0.16"/>
+  <path d="M56 112l24 24 24-24" stroke="#3F6572" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M62 110c-2 16 4 26 18 26s20-10 18-26" stroke="#25313A" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="80" cy="137" r="5" fill="#3F6572"/>
+</svg>

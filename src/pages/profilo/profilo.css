@@ -1,0 +1,126 @@
+/* Profilo dell'assistito: schede, elenchi, scanner. Usa i token di src/styles.css. */
+
+.next-step { position: relative; display: grid; gap: 6px; width: 100%; margin-top: 24px; padding: 18px 52px 18px 20px; border: 1px solid #dcebe1; border-radius: 14px; background: #f0f7f2; text-align: left; color: var(--ink); }
+button.next-step:hover { background: #e7f2ea; }
+.next-step strong { font-size: 15px; letter-spacing: -.02em; }
+.next-step small { font-size: 12px; color: #6f8479; line-height: 1.5; }
+.next-step > svg { position: absolute; right: 20px; top: 50%; transform: translateY(-50%); color: var(--primary); }
+.next-step.is-done { background: #f6f8f6; border-color: var(--line); }
+
+.profile-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px; border-radius: 14px; background: #eef3ef; overflow-x: auto; scrollbar-width: none; }
+.profile-tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 14px; border: 0; border-radius: 10px; background: transparent; color: #66786f; font-size: 13px; font-weight: 680; white-space: nowrap; }
+.profile-tabs button:hover { color: var(--ink); }
+.profile-tabs button.selected { background: white; color: #2f5a4e; box-shadow: 0 1px 5px rgba(0,0,0,.06); }
+.tab-count { font-size: 10px; background: #e1ebe4; border-radius: 20px; padding: 2px 7px; }
+
+.profile-stack { display: grid; gap: 17px; }
+.profile-stack > * { min-width: 0; }
+.profile-tab { padding: 28px 30px; }
+.profile-tab .panel-heading { flex-wrap: wrap; }
+.heading-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.profile-description.compact { margin: -6px 0 14px; }
+
+.facts-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px 24px; margin: 0; border-top: 1px solid #eef0ed; padding-top: 20px; }
+.facts-grid div { display: grid; gap: 6px; min-width: 0; }
+.facts-grid dt { font-size: 11px; color: #8f9e96; }
+.facts-grid dd { margin: 0; font-size: 14px; font-weight: 680; color: var(--ink); overflow-wrap: anywhere; }
+.facts-grid dd.is-empty { color: #a9b5ae; font-weight: 500; font-style: italic; }
+.required-banner { margin: 0 0 16px; }
+.warn-banner { margin: 22px 0 0; background: #fbf6ea; border-color: #efe2c4; color: #7d6635; }
+
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-row { display: flex; align-items: center; gap: 14px; border-top: 1px solid #eff2ef; padding: 15px 0; }
+.item-row:first-child { border-top: 0; }
+.item-row .list-icon { border-radius: 10px; background: #f1f6f3; color: #7b9b8a; width: 40px; height: 40px; display: grid; place-items: center; flex-shrink: 0; }
+.item-main { flex: 1; min-width: 0; display: grid; gap: 5px; }
+.item-main strong { font-size: 14px; }
+.item-main small { font-size: 12px; color: #84948b; line-height: 1.5; }
+/* Email e nomi lunghi vanno a capo: senza questo la riga non si restringe e la pagina scorre di lato su telefono. */
+.item-main strong, .item-main small { overflow-wrap: anywhere; }
+.row-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.row-actions .icon-btn { width: 44px; height: 44px; color: #6f8279; }
+.time-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.time-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 20px; background: #edf4f6; color: #45697a; font-size: 12px; font-weight: 680; }
+
+.inline-form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px 16px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eef0ed; }
+.inline-form .span-2 { grid-column: 1 / -1; }
+.upload-form { border-top: 0; padding-top: 0; margin: 0 0 8px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { border: 0; margin: 0; padding: 0; display: grid; gap: 14px; }
+.form-group legend { font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; color: #6d8d85; margin-bottom: 12px; padding: 0; }
+.simple-form .check-label { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.simple-form .check-label input { width: 20px; height: 20px; min-height: 0; padding: 0; }
+.simple-form .radio-card { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border: 1px solid #e1e9e3; border-radius: 12px; cursor: pointer; }
+.simple-form .radio-card:has(input:checked) { border-color: #8fae9a; background: #f3f8f4; }
+.simple-form .radio-card input { width: 20px; height: 20px; min-height: 0; margin: 1px 0 0; padding: 0; flex-shrink: 0; }
+.radio-card span { display: grid; gap: 4px; }
+.radio-card strong { font-size: 13px; color: var(--ink); }
+.radio-card small { font-size: 12px; font-weight: 500; color: #84948b; line-height: 1.45; }
+.small-note { font-size: 12px; margin: 0; }
+
+.segmented-block { margin-bottom: 18px; }
+.segmented-block button { flex: 1; justify-content: center; min-height: 40px; }
+.search-results { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 280px; overflow: auto; }
+.search-results button { width: 100%; display: grid; gap: 3px; text-align: left; padding: 11px 13px; border: 1px solid #e6ece8; border-radius: 11px; background: white; color: var(--ink); }
+.search-results button:hover { border-color: #9fb6b0; background: #f7faf8; }
+.search-results strong { font-size: 13px; }
+.search-results small { font-size: 12px; color: #84948b; }
+
+.scanner { display: grid; gap: 14px; }
+.scanner-frame { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: #1c2a2f; }
+.scanner-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scanner-target { position: absolute; left: 12%; right: 12%; top: 36%; bottom: 36%; border: 2px solid rgba(255,255,255,.85); border-radius: 10px; box-shadow: 0 0 0 999px rgba(0,0,0,.25); }
+.scanner-status { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: white; font-size: 13px; }
+.scanner .inline-banner { margin: 0; }
+.scanner-manual { grid-template-columns: 1fr auto; align-items: end; }
+
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; }
+.checklist li { display: flex; align-items: center; gap: 13px; padding: 13px 0; border-top: 1px solid #eff2ef; color: #a2b0a8; }
+.checklist li:first-child { border-top: 0; }
+.checklist li.is-present { color: #5c9a73; }
+.checklist li > span { flex: 1; display: grid; gap: 3px; }
+.checklist strong { font-size: 13.5px; color: var(--ink); }
+.checklist small { font-size: 12px; color: #84948b; }
+.subtle-pill svg { vertical-align: -1px; margin-right: 4px; }
+
+.compact-select { min-height: 44px; padding: 8px 10px; border: 1px solid #e1e9e3; border-radius: 10px; background: white; color: #52635b; font-size: 12px; }
+.permission-legend { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 20px 0 0; padding-top: 18px; border-top: 1px solid #eef0ed; }
+.permission-legend dt { font-size: 12px; font-weight: 720; color: var(--ink); margin-bottom: 4px; }
+.permission-legend dd { margin: 0; font-size: 12px; color: #84948b; line-height: 1.5; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Promemoria farmaci di oggi (pagina Attività) */
+.doses-panel { padding: 28px 30px; margin-bottom: 20px; }
+.dose-slot { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid #eff2ef; }
+.dose-slot:first-of-type { border-top: 0; }
+.dose-slot time { font-size: 15px; font-weight: 750; color: #45697a; padding-top: 10px; }
+.dose-items { display: grid; gap: 8px; }
+.dose-item { display: flex; align-items: center; gap: 12px; }
+.dose-item.is-taken .item-main strong { text-decoration: line-through; color: #98a59b; }
+
+@media (max-width: 700px) {
+  .profile-tab, .doses-panel { padding: 22px 18px; }
+  .facts-grid, .inline-form, .form-row, .permission-legend { grid-template-columns: 1fr; }
+  .heading-actions { width: 100%; }
+  .heading-actions .btn { flex: 1; }
+  .item-row { align-items: flex-start; }
+  .row-actions { flex-direction: column; align-items: flex-end; }
+  /* Righe con un menu (es. permesso del familiare): azioni sotto il nome, a tutta larghezza. */
+  .item-row:has(.compact-select) { flex-wrap: wrap; }
+  .item-row:has(.compact-select) .row-actions { flex-direction: row; width: 100%; padding-left: 54px; }
+  .row-actions .compact-select { flex: 1; min-width: 0; }
+}
+
+/* Collegamenti caregiver ↔ paziente, in fondo alla pagina Assistiti */
+.recipient-connections { margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
+.recipient-connections-intro { margin-bottom: 18px; max-width: 680px; }
+.recipient-connections-intro h2 { display: flex; align-items: center; gap: 9px; font-size: 20px; letter-spacing: -.04em; margin: 9px 0 8px; }
+.recipient-connections-intro p { font-size: 13.5px; line-height: 1.6; color: #6f7f77; margin: 0; }
+
+/* Modulo già aperto dentro una scheda (percorso guidato) */
+.inline-form-box { margin-top: 18px; padding-top: 18px; border-top: 1px solid #eef1ee; }
+.inline-form-box h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; letter-spacing: -.02em; margin: 0 0 4px; }
+.inline-form-box h3 svg { color: var(--primary); }
+.inline-form-box h3 small { font-weight: 500; color: var(--muted); font-size: 12px; }
+.inline-form-box > .quiet { margin: 0 0 14px; font-size: 13.5px; }
+.inline-form-box .form-success { margin-top: 12px; }

@@ -1,0 +1,24 @@
+/* Filtri della pagina "Professionisti" (RF-23). */
+.pro-filters { padding: 22px 24px 16px; margin-bottom: 22px; }
+.pro-filters .directory-search { max-width: none; margin-bottom: 16px; }
+.pro-filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 14px; align-items: end; }
+.pro-filter-grid label, .pro-cost legend { display: grid; gap: 8px; color: #56665e; font-size: 12px; font-weight: 680; }
+.pro-filter-grid select { width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #e1e9e3; border-radius: 10px; background: white; color: #52635b; font-size: 13px; }
+.pro-filter-grid select:disabled { background: #f6f8f6; color: #a4afa8; }
+.pro-cost { border: 0; margin: 0; padding: 0; }
+.pro-cost legend { margin-bottom: 8px; padding: 0; }
+.pro-cost .segmented button { min-height: 37px; }
+.pro-filter-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eef0ed; font-size: 13px; color: #6f8279; }
+.pro-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.pro-cost-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 20px; background: #f2f4f2; color: #67766e; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.pro-cost-badge.is-volunteer { background: #fbf3e4; color: #8a6a2f; }
+
+@media (max-width: 920px) {
+  .pro-filter-grid { grid-template-columns: 1fr 1fr; }
+  .pro-cost { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .pro-filter-grid { grid-template-columns: 1fr; }
+  .pro-cost .segmented { width: 100%; }
+  .pro-cost .segmented button { flex: 1; justify-content: center; }
+}

@@ -1,0 +1,19 @@
+# Impostazioni locali di Claude Code: non vanno nel repo.
+.claude/
+
+# Variabili d'ambiente con le chiavi: mai nel repo (resta solo il modello).
+.env
+.env.*
+!.env.example
+
+# Dipendenze e file generati: si ricreano con `npm ci` e `npm run build`.
+node_modules/
+dist/
+.vercel/
+coverage/
+*.log
+# File di sistema di macOS.
+.DS_Store
+
+# Note personali, fuori dal repo.
+DA_FARE_ALLA_FINE.md

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Ritratto di una donna adulta">
+  <defs><clipPath id="c"><rect width="160" height="160" rx="32"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="160" height="160" fill="#F4EDE2"/>
+    <path d="M48 68c0-22 14-38 32-38s32 16 32 38v22c0 5-4 8-9 8H57c-5 0-9-3-9-8V68Z" fill="#7A4E36"/>
+    <path d="M28 160c0-30 22-48 52-48s52 18 52 48Z" fill="#59846C"/>
+    <path d="M66 112l14 16 14-16" fill="#F6F1E8"/>
+    <path d="M70 94h20v18c0 7-20 7-20 0Z" fill="#DFAE92"/>
+    <circle cx="80" cy="67" r="27" fill="#F0C6AE"/>
+    <path d="M52 66c1-18 13-28 28-28 16 0 27 10 28 25-13-2-24-8-32-16-5 9-13 16-24 19Z" fill="#7A4E36"/>
+    <circle cx="55" cy="82" r="2.2" fill="#C9A75A"/>
+    <circle cx="105" cy="82" r="2.2" fill="#C9A75A"/>
+    <circle cx="70" cy="69" r="2.8" fill="#25313A"/>
+    <circle cx="90" cy="69" r="2.8" fill="#25313A"/>
+    <circle cx="64" cy="78" r="4" fill="#E9A08A" opacity=".3"/>
+    <circle cx="96" cy="78" r="4" fill="#E9A08A" opacity=".3"/>
+    <path d="M71 81c4 4 14 4 18 0" stroke="#A8664F" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

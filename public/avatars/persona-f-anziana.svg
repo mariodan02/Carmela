@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Ritratto di una donna anziana">
+  <defs><clipPath id="c"><rect width="160" height="160" rx="32"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="160" height="160" fill="#E4EFF4"/>
+    <circle cx="80" cy="35" r="11" fill="#C9CED2"/>
+    <path d="M50 66c0-20 13-34 30-34s30 14 30 34v8c0 4-3 7-7 7H57c-4 0-7-3-7-7v-8Z" fill="#C9CED2"/>
+    <path d="M28 160c0-30 22-48 52-48s52 18 52 48Z" fill="#678A9B"/>
+    <path d="M66 112l14 18 14-18" fill="#F6F1E8"/>
+    <path d="M70 94h20v18c0 7-20 7-20 0Z" fill="#E3B49B"/>
+    <circle cx="80" cy="67" r="27" fill="#F3CDB9"/>
+    <path d="M53 63c2-14 13-22 27-22s25 8 27 22c-8-6-17-9-27-9s-19 3-27 9Z" fill="#DADEE1"/>
+    <circle cx="70" cy="68" r="7.5" stroke="#5B6A73" stroke-width="2.2"/>
+    <circle cx="90" cy="68" r="7.5" stroke="#5B6A73" stroke-width="2.2"/>
+    <path d="M77.5 68h5" stroke="#5B6A73" stroke-width="2.2"/>
+    <circle cx="70" cy="68" r="2.5" fill="#25313A"/>
+    <circle cx="90" cy="68" r="2.5" fill="#25313A"/>
+    <path d="M64 81c1 2 2 3 4 3M96 81c-1 2-2 3-4 3" stroke="#C98E78" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+    <path d="M71 82c4 4 14 4 18 0" stroke="#AD6E5B" stroke-width="2.6" stroke-linecap="round"/>
+    <g fill="#FFFFFF" stroke="#D5DADD" stroke-width=".8"><circle cx="70" cy="117" r="2.4"/><circle cx="75" cy="120" r="2.4"/><circle cx="80" cy="121" r="2.4"/><circle cx="85" cy="120" r="2.4"/><circle cx="90" cy="117" r="2.4"/></g>
+  </g>
+</svg>

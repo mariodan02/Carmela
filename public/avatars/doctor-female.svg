@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Ritratto dottoressa">
+  <rect width="160" height="160" rx="32" fill="#EDF3F6"/>
+  <path d="M44 74c0-26 15-45 36-45s36 19 36 45v18c0 6-4 11-10 11H54c-6 0-10-5-10-11V74Z" fill="#4E3B36"/>
+  <circle cx="80" cy="66" r="28" fill="#F5CFC0"/>
+  <path d="M52 57c6-12 18-17 28-17s22 5 28 17c-8-4-16-6-28-6s-20 2-28 6Z" fill="#4E3B36"/>
+  <circle cx="70" cy="65" r="2.9" fill="#25313A"/>
+  <circle cx="90" cy="65" r="2.9" fill="#25313A"/>
+  <path d="M69 78c4 4 18 4 22 0" stroke="#AD6E5B" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M32 146c3-24 21-38 48-38s45 14 48 38" fill="#FFFFFF"/>
+  <path d="M58 112l22 22 22-22" stroke="#3F6572" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M62 110c-2 16 4 26 18 26s20-10 18-26" stroke="#25313A" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="80" cy="137" r="5" fill="#4A7A68"/>
+</svg>

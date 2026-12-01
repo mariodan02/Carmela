@@ -1,0 +1,10 @@
+# File che non vanno caricati su Vercel con `vercel deploy`: chiavi e note personali.
+.env
+.env.*
+!.env.example
+.claude/
+DA_FARE_ALLA_FINE.md
+node_modules/
+dist/
+coverage/
+*.log

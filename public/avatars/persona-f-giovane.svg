@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Ritratto di una giovane donna">
+  <defs><clipPath id="c"><rect width="160" height="160" rx="32"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="160" height="160" fill="#EEEAF5"/>
+    <path d="M50 70c0-24 13-40 30-40s30 16 30 40v40c0 4-3 7-7 7H57c-4 0-7-3-7-7V70Z" fill="#5A3A2E"/>
+    <path d="M28 160c0-30 22-48 52-48s52 18 52 48Z" fill="#887A99"/>
+    <path d="M70 94h20v18c0 7-20 7-20 0Z" fill="#E7B9A0"/>
+    <circle cx="80" cy="67" r="27" fill="#F5CFC0"/>
+    <path d="M53 63c3-16 14-24 27-24s24 8 27 24c-9-7-17-10-25-10-6 2-10 5-15 7-4 2-9 3-14 3Z" fill="#5A3A2E"/>
+    <circle cx="70" cy="68" r="2.8" fill="#25313A"/>
+    <circle cx="90" cy="68" r="2.8" fill="#25313A"/>
+    <circle cx="64" cy="77" r="4" fill="#E9A08A" opacity=".35"/>
+    <circle cx="96" cy="77" r="4" fill="#E9A08A" opacity=".35"/>
+    <path d="M71 80c4 4 14 4 18 0" stroke="#AD6E5B" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+</svg>

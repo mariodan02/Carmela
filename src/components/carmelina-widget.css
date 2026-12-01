@@ -1,0 +1,41 @@
+.carmelina-panel {
+  width: min(760px, calc(100% - 40px));
+  height: min(760px, calc(100dvh - 40px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  color: var(--ink);
+  background: white;
+}
+
+.carmelina-panel::backdrop { background: rgb(16 36 29 / 62%); }
+.carmelina-panel .assistant-shell { height: 100%; min-height: 0; border: 0; border-radius: 0; }
+.carmelina-panel .assistant-topline h2 { margin: 0; font-size: 1.4rem; }
+.carmelina-panel .assistant-topline p { margin: 0; color: var(--text); }
+.carmelina-panel .assistant-history { min-height: 0; max-height: none; }
+.carmelina-panel .assistant-intro { max-width: 480px; margin: 0 auto 24px; text-align: left; }
+.carmelina-panel .assistant-intro h3 { font-size: 1.45rem; margin-bottom: 8px; }
+.carmelina-panel .assistant-intro p,
+.carmelina-panel .message-text { font-size: 1.0625rem; color: var(--ink); }
+.carmelina-panel .message-user .message-text { color: white; background: var(--primary); }
+.carmelina-panel .assistant-message { max-width: 100%; }
+.carmelina-panel .message-stack { min-width: 0; }
+.carmelina-panel .suggestion-row { display: grid; margin-bottom: 0; }
+.carmelina-panel .suggestion-row button { white-space: normal; justify-content: start; text-align: left; }
+.carmelina-panel .assistant-compose-area { display: grid; gap: 12px; }
+.carmelina-panel .assistant-compose input { font-size: 1.0625rem; }
+.carmelina-panel .assistant-compose input::placeholder { color: var(--text); }
+.carmelina-panel .assistant-compose button { width: auto; height: auto; padding-inline: 16px; }
+.carmelina-panel .assistant-warning { margin: 0; color: var(--text); font-size: .875rem; justify-content: start; text-align: left; }
+.carmelina-panel .message-for,
+.carmelina-panel .fonti-risposta,
+.carmelina-panel .simulated-label { font-size: .9375rem; color: var(--text); }
+
+@media (max-width: 700px) {
+  .carmelina-panel { width: 100%; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  .carmelina-panel .assistant-topline { min-height: 0; padding: 12px 16px; }
+  .carmelina-panel .assistant-compose-area { padding-bottom: max(15px, env(safe-area-inset-bottom)); }
+}
