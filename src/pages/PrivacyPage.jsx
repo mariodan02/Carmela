@@ -50,7 +50,7 @@ export default function PrivacyPage({ isPublic = false, onBack, onOpenAuth, navi
       </header>
       <main className="public-main">{body}</main>
       <footer className="public-footer">
-        <span>Carmela · per chi assiste un familiare</span>
+        <span>Carmela</span>
         <span>Informativa ai sensi dell’art. 13 GDPR</span>
       </footer>
     </div>

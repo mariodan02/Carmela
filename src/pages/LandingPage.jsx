@@ -217,7 +217,7 @@ export default function LandingPage({ onStart, onPrivacy }) {
         <CollaboraSezione onPrivacy={onPrivacy} />
       </main>
       <footer className="public-footer">
-        <span>Carmela · per chi assiste un familiare</span>
+        <span>Carmela</span>
         {onPrivacy && (
           <button type="button" className="footer-privacy-link" onClick={onPrivacy}>
             Informativa sulla Privacy
